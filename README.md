@@ -21,94 +21,94 @@ Run: uvicorn app.main:app. Login student@fap.test demo1234.
 ## FAQ
 
 **Q: What is FAP Copilot?**
-A: Offline-first family health log for NMC Family Adoption Programme.
+A: FAP Copilot is an offline-first family health log for the National Medical Commission's Family Adoption Programme.
 
 **Q: Why FAP?**
-A: Digital family health record for adoption programme.
+A: The Family Adoption Programme needs a digital family health record.
 
 **Q: Who is it for?**
-A: MBBS students first to third year. Community Medicine faculty.
+A: It serves MBBS students in their first through third years and Community Medicine faculty.
 
 **Q: What problem does it solve?**
-A: Field capture offline. Hostel output. Paper logbook pain.
+A: It solves the gap between offline field capture and hostel output.
 
 **Q: What does it capture?**
-A: Notes. Vitals. Voice. Photo.
+A: It captures notes, vitals, voice, and photos.
 
 **Q: How does offline capture work?**
-A: PWA queues in IndexedDB. Auto sync on online.
+A: The PWA queues data in IndexedDB and syncs when online.
 
 **Q: How does sync work?**
-A: POST /api/v1/sync/visits. Idempotent via client_uuid.
+A: It posts visits to the sync API with an idempotent client UUID.
 
 **Q: Which AI model is used?**
-A: MedGemma 2 E4B via litert-lm. Ollama fallback.
+A: It uses MedGemma 2 E4B through litert-lm, with Ollama as fallback.
 
 **Q: Why local AI?**
-A: Privacy. DPDP. Air-gapped. No cloud.
+A: Local AI protects privacy and avoids cloud use.
 
 **Q: How are NMC reflections made?**
-A: Deterministic math plus local LLM. NMC what happened, so what, what next.
+A: Deterministic math plus local AI draft the NMC reflection.
 
 **Q: How is HITL done?**
-A: pending_review. Approve or reject. Approve creates follow-up tasks.
+A: The review starts as pending review, and approval or rejection ends the loop.
 
 **Q: How is 3-year report made?**
-A: Approved visits. Trajectory. Viva questions.
+A: Approved visits build the trajectory and viva questions.
 
 **Q: How is clinical math done?**
-A: Pure Python. BMI, BP, BG Prasad, dependency. No LLM math.
+A: Pure Python computes clinical and socioeconomic values; AI does no math.
 
 **Q: How is auth done?**
-A: Argon2. JWT HTTP-only cookie. RBAC. Audit log.
+A: Argon2, JWT in HTTP-only cookie, RBAC, and audit log support it.
 
 **Q: How is audit done?**
-A: Append-only. Actions logged.
+A: Audit entries are append-only and actions are logged.
 
 **Q: How is security done?**
-A: Local first. No cloud. Audit.
+A: The design is local first, cloud free, and audited.
 
 **Q: How is deployment done?**
-A: Docker Compose. Postgres. Local AI.
+A: Docker Compose runs PostgreSQL and local AI.
 
 **Q: What does it cost?**
-A: Single box. Local LLM. Low marginal cost. No cloud LLM fees.
+A: It runs on one box with local AI, so marginal cost is low and no cloud fee is used.
 
 **Q: What are limitations?**
-A: Local model accuracy. Offline OCR. Small pilot.
+A: Local model accuracy, offline OCR, and small pilot remain.
 
 **Q: What makes it unique?**
-A: Bus-to-hostel. Offline. Local AI. NMC specific.
+A: It combines offline capture, local AI, hostel output, and NMC focus.
 
 **Q: What real-world usage?**
-A: Village visits. Hostel review.
+A: It fits village visits and hostel review.
 
 **Q: What is next?**
-A: Pilot. More families. Faculty sign-off.
+A: Pilot, more families, faculty sign-off.
 
 **Q: How is success measured?**
-A: Fewer paper logs. Faster sign-off. Better trends.
+A: It measures fewer paper logs, faster sign-off, and better trends.
 
 **Q: How are failures handled?**
-A: AI status failed. Retry. Mock mode.
+A: It uses failed AI status, retry, and mock mode.
 
 **Q: How is LLM mock mode used?**
-A: Tests. Offline fallback.
+A: It is used for tests and offline fallback.
 
 **Q: How is data kept private?**
-A: Local first. No cloud. Audit.
+A: It stays local first, avoids cloud, and audits.
 
 **Q: How is faculty workflow handled?**
-A: Faculty sign-off. Remarks.
+A: Faculty sign-off closes the review loop.
 
 **Q: How is student workflow handled?**
-A: Own families. Own visits. Own tasks.
+A: Students own their families, visits, and tasks.
 
 **Q: How is testing done?**
-A: pytest. Clinical math. RBAC. Sync. HITL.
+A: Pytest covers clinical math, RBAC, sync, and HITL.
 
 **Q: How is scale handled?**
-A: Single box. Cohort. Families.
+A: It is built as a single box for a cohort and families.
 
 **Q: How is India paper-free by 2030 addressed?**
-A: Digital logbook. Zero paper.
+A: It addresses India paper-free by 2030 through a digital logbook and zero paper.
