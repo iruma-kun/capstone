@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Audit · FAP Copilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Audit log</h1>
+  <p class="muted">Append-only compliance trail. Faculty access only.</p>
+  <ul class="row-list">
+    {% for log in logs %}
+    <li>{{ log.timestamp }} · {{ log.action }} · {{ log.resource_type }} {{ log.resource_id }} · {{ log.metadata_json }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

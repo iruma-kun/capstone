@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Capture Visit · FAP Copilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Capture visit</h1>
+  <p class="muted">Offline-capable capture: notes, vitals, voice, photo. Queues in IndexedDB when offline.</p>
+  <form id="capture-form" class="form">
+    <label for="family_id">Family</label>
+    <select id="family_id" name="family_id" required>
+      {% for family in families %}
+      <option value="{{ family.id }}">{{ family.family_code }} · {{ family.village_name }}</option>
+      {% endfor %}
+    </select>
+    <label for="visit_number">Visit number</label>
+    <input id="visit_number" name="visit_number" type="number" min="1" max="99" value="1">
+    <label for="visit_date">Visit date</label>
+    <input id="visit_date" name="visit_date" type="date" required>
+    <label for="raw_notes">Field notes</label>
+    <textarea id="raw_notes" name="raw_notes" rows="6" placeholder="Vitals, symptoms, observations..."></textarea>
+    <label for="systolic_bp">Systolic BP</label>
+    <input id="systolic_bp" name="systolic_bp" type="number" min="0">
+    <label for="diastolic_bp">Diastolic BP</label>
+    <input id="diastolic_bp" name="diastolic_bp" type="number" min="0">
+    <label for="blood_sugar_mgdl">Blood sugar mg/dL</label>
+    <input id="blood_sugar_mgdl" name="blood_sugar_mgdl" type="number" min="0">
+    <label for="hemoglobin_gdl">Hemoglobin g/dL</label>
+    <input id="hemoglobin_gdl" name="hemoglobin_gdl" type="number" min="0">
+    <label for="height_cm">Height cm</label>
+    <input id="height_cm" name="height_cm" type="number" min="0">
+    <label for="weight_kg">Weight kg</label>
+    <input id="weight_kg" name="weight_kg" type="number" min="0">
+    <button class="btn btn-primary" type="submit">Save visit</button>
+  </form>
+</section>
+<script>
+  const form = document.getElementById('capture-form');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const payload = {
+      family_id: Number(form.family_id.value),
+      visit_number: Number(form.visit_number.value),
+      visit_date: form.visit_date.value,
+      raw_notes: form.raw_notes.value,
+      vitals_json: {
+        systolic_bp: Number(form.systolic_bp.value) || undefined,
+        diastolic_bp: Number(form.diastolic_bp.value) || undefined,
+        blood_sugar_mgdl: Number(form.blood_sugar_mgdl.value) || undefined,
+        hemoglobin_gdl: Number(form.hemoglobin_gdl.value) || undefined,
+        height_cm: Number(form.height_cm.value) || undefined,
+        weight_kg: Number(form.weight_kg.value) || undefined
+      }
+    };
+    const clientUuid = window.FAPOffline ? window.FAPOffline.queueVisit(payload) : (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+    payload.client_uuid = clientUuid;
+    if (navigator.onLine) {
+      await window.FAPOffline.syncNow([payload]);
+      window.location.href = '/families';
+    }
+  });
+</script>
+{% endblock %}

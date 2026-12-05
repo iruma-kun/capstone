@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Visit {{ visit.visit_number }} · FAP Copilot{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">{{ visit.family.family_code }}</p>
+  <h1>Visit {{ visit.visit_number }}</h1>
+  <p class="muted">Date {{ visit.visit_date }} · status <span class="badge badge-{{ visit.status }}">{{ visit.status }}</span></p>
+  <pre class="code-block">{{ visit.raw_notes }}</pre>
+</section>
+
+<section class="card">
+  <h2>Deterministic clinical math</h2>
+  <pre class="code-block">{{ visit.computed_metrics_json | tojson }}</pre>
+</section>
+
+<section class="card" id="ai-panel">
+  <h2>AI analysis</h2>
+  {% if analysis %}
+  <p>status: {{ analysis.status }} · HITL: {{ analysis.hitl_status }} · model: {{ analysis.model_name }}</p>
+  {% if analysis.status == 'failed' %}
+  <div class="alert">{{ analysis.error_message }}</div>
+  {% endif %}
+  {% endif %}
+  <button class="btn btn-primary" hx-post="/visits/{{ visit.id }}/analyze" hx-target="#ai-panel" hx-swap="innerHTML">Analyze with MedGemma 2</button>
+</section>
+
+{% if tasks %}
+<section class="card">
+  <h2>Follow-up tasks</h2>
+  <ul class="row-list">
+    {% for task in tasks %}
+    <li>{{ task.title }} · due {{ task.due_date }} · {{ task.status }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

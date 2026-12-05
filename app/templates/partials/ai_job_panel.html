@@ -1,0 +1,44 @@
+<div class="ai-panel" id="ai-panel">
+  {% if analysis %}
+  <div class="card">
+    <p>status: <span class="badge badge-{{ analysis.status }}">{{ analysis.status }}</span> · HITL: <span class="badge badge-{{ analysis.hitl_status }}">{{ analysis.hitl_status }}</span></p>
+    {% if analysis.status == 'failed' %}
+    <div class="alert">{{ analysis.error_message }}</div>
+    {% endif %}
+    {% if analysis.status == 'completed' %}
+    <h3>NMC What Happened</h3>
+    <p>{{ analysis.nmc_what_happened }}</p>
+    <h3>NMC So What</h3>
+    <p>{{ analysis.nmc_so_what }}</p>
+    <h3>NMC What Next</h3>
+    <p>{{ analysis.nmc_what_next }}</p>
+    <h3>Findings</h3>
+    <ul class="row-list">
+      {% for finding in analysis.findings %}
+      <li>{{ finding.claim }} — verified: {{ finding.verified }}</li>
+      {% endfor %}
+    </ul>
+    <h3>Suggested tasks</h3>
+    <ul class="row-list">
+      {% for task in analysis.suggested_tasks %}
+      <li>{{ task.title }} · due in {{ task.due_in_days }} days · {{ task.priority }}</li>
+      {% endfor %}
+    </ul>
+    <h3>High risk flags</h3>
+    <ul class="row-list">
+      {% for flag in analysis.high_risk_flags %}
+      <li>{{ flag.member_name }} — {{ flag.reason }} — severity {{ flag.severity }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  {% if analysis.status in ('pending', 'processing') %}
+  <div hx-get="/api/v1/analyses/{{ analysis.id }}" hx-trigger="every 2s" hx-target="this" hx-swap="innerHTML"></div>
+  {% endif %}
+  {% else %}
+  <div class="card">
+    <p>Run local model analysis. Deterministic math grounds the reflections.</p>
+    <button class="btn btn-primary" hx-post="/visits/{{ visit.id }}/analyze" hx-target="#ai-panel" hx-swap="innerHTML">Analyze with MedGemma 2</button>
+  </div>
+  {% endif %}
+</div>

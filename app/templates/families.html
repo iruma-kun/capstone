@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Families · FAP Copilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Families</h1>
+  <p class="muted">{% if user.role == 'faculty' %}Families under my mentorship{% else %}My adopted families{% endif %}.</p>
+  {% if families %}
+  <ul class="row-list">
+    {% for family in families %}
+    <li>
+      <a href="/families/{{ family.id }}"><strong>{{ family.family_code }}</strong></a> · {{ family.village_name }} · head {{ family.head_of_family }} · members {{ family.total_members }} · risk {{ family.risk_level }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No families yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

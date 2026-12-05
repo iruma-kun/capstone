@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Family {{ family.family_code }} · FAP Copilot{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">{{ family.family_code }}</p>
+  <h1>{{ family.village_name }}</h1>
+  <p class="muted">Head of family: {{ family.head_of_family }} · members: {{ family.total_members }} · monthly income INR {{ family.monthly_income_inr }}.</p>
+  <p>risk level: <span class="badge badge-{{ family.risk_level }}">{{ family.risk_level }}</span></p>
+  <p class="muted">Faculty mentor: {{ mentor }}</p>
+  <a class="btn" href="/visits/new?family_id={{ family.id }}">Capture visit</a>
+</section>
+
+<section class="card">
+  <h2>Socioeconomic snapshot</h2>
+  <pre class="code-block">{{ socioeconomic | tojson }}</pre>
+</section>
+
+<section class="card">
+  <h2>Members</h2>
+  <ul class="row-list">
+    {% for member in family.members %}
+    <li>{{ member.name }} · age {{ member.age }} · {{ member.sex }} · {{ member.relation_to_head }} · conditions {{ member.chronic_conditions | tojson }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Visit timeline</h2>
+  <ul class="row-list">
+    {% for visit in visits %}
+    <li><a href="/visits/{{ visit.id }}">Visit {{ visit.visit_number }}</a> · {{ visit.visit_date }} · status {{ visit.status }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Follow-up tasks</h2>
+  <ul class="row-list">
+    {% for task in tasks %}
+    <li>{{ task.title }} · due {{ task.due_date }} · {{ task.status }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <a class="btn btn-primary" href="/families/{{ family.id }}/trajectory">Generate 3-year trajectory report &amp; viva prep</a>
+</section>
+{% endblock %}
